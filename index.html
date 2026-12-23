@@ -15,7 +15,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Mukta Malar",
 main{max-width:640px;margin:auto;padding:16px}
 h1{margin:0;font-size:2.4rem;font-weight:800;color:var(--brand);border-bottom:5px solid var(--sun)}
 .note{color:var(--mute);margin:8px 0 14px}
-nav{display:flex;gap:8px;margin-bottom:14px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 button{flex:1;font:600 1rem "Mukta Malar",sans-serif;padding:8px;border:2px solid var(--brand);border-radius:8px;background:transparent;color:var(--brand);cursor:pointer}
 button[aria-pressed="true"]{background:var(--brand);color:var(--on)}
 article{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:12px}
@@ -34,6 +34,7 @@ th,td{border:1px solid var(--line);padding:8px;text-align:left}
 <button data-t="new" aria-pressed="true">புதிய வரவு</button>
 <button data-t="vid" aria-pressed="false">வீடியோ AI</button>
 <button data-t="cmp" aria-pressed="false">ஒப்பீடு</button>
+<button data-t="pr" aria-pressed="false">Prompt</button>
 <button data-t="tip" aria-pressed="false">டிப்ஸ்</button>
 </nav>
 <section id="new"></section>
@@ -49,17 +50,32 @@ th,td{border:1px solid var(--line);padding:8px;text-align:left}
 <tr><td>எதற்கு முயலலாம்</td><td>இலவசமாகத் தொடங்க</td><td>நீண்ட காட்சி, வசனம்</td><td>படத்திலிருந்து சிறு காட்சி</td></tr>
 </table></div>
 </section>
+<section id="pr" hidden></section>
 <section id="tip" hidden></section>
 </main>
 <script>
-const bs=document.querySelectorAll('button');
+const bs=document.querySelectorAll('nav button');
 bs.forEach(b=>b.onclick=()=>bs.forEach(x=>{const on=x===b;x.setAttribute('aria-pressed',on);document.getElementById(x.dataset.t).hidden=!on}));
 function add(parent,tag,text){const e=document.createElement(tag);e.textContent=text||'';parent.append(e);return e}
+const P=[
+['கதாபாத்திர வடிவமைப்பு','Character sheet of a 6-year-old Tamil village girl, round face, two braids with red ribbons, yellow frock. Front, side and back view, 2D cartoon style, flat colours, plain white background.'],
+['பின்னணிக் காட்சி','Wide background of a Tamil village government school playground in the morning, neem tree, tiled-roof classroom, soft 2D storybook style, bright colours, no people, no text, 16:9.'],
+['Storyboard','Write a 6-shot storyboard in Tamil for Class 1 children about sharing food with a friend. For each shot give: scene, action, camera angle, one short Tamil dialogue, duration in seconds.'],
+['படத்திலிருந்து வீடியோ','Using this image, the girl smiles and waves once. Camera stays still. Keep the face, clothes and colours exactly the same. 2D cartoon animation, 6 seconds.'],
+['தமிழ் வசனக் காட்சி','2D cartoon. The girl looks at the camera and says in clear, slow Tamil: "வணக்கம் நண்பர்களே! வாங்க, விளையாடலாம்!" Cheerful child voice, no background music.']
+];
+P.forEach(([name,text])=>{
+  const a=add(document.getElementById('pr'),'article');
+  add(a,'h2',name);add(a,'p',text).lang='en';
+  const b=add(a,'button','Copy');
+  b.onclick=()=>navigator.clipboard.writeText(text).then(()=>b.textContent='Copy ஆனது',()=>b.textContent='எழுத்தைத் தேர்ந்து copy செய்யவும்');
+});
 fetch('news.json?'+Date.now()).then(r=>r.json()).then(d=>{
   document.getElementById('date').textContent='புதுப்பித்த தேதி: '+d.date;
   d.news.forEach(n=>{
     const a=add(document.getElementById(n.video?'vid':'new'),'article');
     add(a,'h2',n.title);add(a,'p','சிறப்பு: '+n.feature);add(a,'p','பயன்: '+n.use);
+    const w=add(a,'p').appendChild(document.createElement('a'));w.href='https://wa.me/?text='+encodeURIComponent(n.title+'\n'+n.feature+'\n'+n.link);w.textContent='WhatsApp-ல் பகிர்';w.style.color='var(--brand)';
     if(/^https:/.test(n.link)){const l=add(a,'p').appendChild(document.createElement('a'));l.href=n.link;l.textContent='அசல் செய்தி';l.style.color='var(--brand)'}
   });
   add(add(document.getElementById('tip'),'article'),'p',d.tip);
