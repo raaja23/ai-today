@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ஏஐ தினம்</title>
-<meta name="claude:search" content="ஏஐ செய்திகளுக்கான தமிழ் demo பக்கம். புதிய வரவு, ஒப்பீடு, டிப்ஸ் ஆகியவற்றைத் தாவல்களில் பார்க்கலாம். A Tamil AI news demo page with sample data.">
+<meta name="description" content="ஏஐ செய்திகளுக்கான தமிழ் demo பக்கம். புதிய வரவு, ஒப்பீடு, டிப்ஸ் ஆகியவற்றைத் தாவல்களில் பார்க்கலாம். A Tamil AI news demo page with sample data.">
 <link href="https://fonts.googleapis.com/css2?family=Mukta+Malar:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f3f6fb;--card:#fff;--ink:#14213d;--mute:#526079;--brand:#2438a8;--on:#fff;--sun:#ffc233;--line:#d5dcea;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -29,34 +29,27 @@ th,td{border:1px solid var(--line);padding:8px;text-align:left}
 <body>
 <main>
 <h1 lang="en">AI Today</h1>
-<p class="note">இது demo. இதில் உள்ள கருவிகளும் செய்திகளும் கற்பனை மாதிரிகள்.</p>
+<p class="note" id="date">ஏற்றுகிறது…</p>
 <nav>
 <button data-t="new" aria-pressed="true">புதிய வரவு</button>
-<button data-t="cmp" aria-pressed="false">ஒப்பீடு</button>
 <button data-t="tip" aria-pressed="false">டிப்ஸ்</button>
 </nav>
-<section id="new">
-<article><h2>கருவி A: எழுத்திலிருந்து வீடியோ</h2><p><b>சிறப்பு:</b> ஒரே கதாபாத்திரத்தைப் பல காட்சிகளில் தொடரலாம்.</p><p><b>பயன்:</b> குழந்தைகளுக்கான கதைக் காணொளிகள்.</p></article>
-<article><h2>கருவி B: தமிழ்க் குரல்</h2><p><b>சிறப்பு:</b> தமிழ் வசனங்களை உணர்ச்சியுடன் பேசும்.</p><p><b>பயன்:</b> அனிமேஷன் பின்னணிக் குரல்.</p></article>
-<article><h2>மாடல் C: புதிய வெளியீடு</h2><p><b>சிறப்பு:</b> நீண்ட கதைகளைப் படித்து storyboard ஆகப் பிரிக்கும்.</p><p><b>பயன்:</b> காட்சித் திட்டமிடல்.</p></article>
-</section>
-<section id="cmp" hidden>
-<div class="wrap"><table>
-<tr><th>அம்சம்</th><th>கருவி A</th><th>கருவி D</th></tr>
-<tr><td>காட்சி நீளம்</td><td>10 வினாடி</td><td>8 வினாடி</td></tr>
-<tr><td>தமிழ்ப் பேச்சு</td><td>சுமார்</td><td>நன்று</td></tr>
-<tr><td>கதாபாத்திரத் தொடர்ச்சி</td><td>நன்று</td><td>சுமார்</td></tr>
-<tr><td>இலவசப் பயன்பாடு</td><td>குறைவு</td><td>இல்லை</td></tr>
-</table></div>
-</section>
-<section id="tip" hidden>
-<article><h2>கதாபாத்திரம் மாறாமல் இருக்க</h2><p>ஒவ்வொரு prompt-லும் உடை, நிறம், வயது விவரங்களை அதே சொற்களில் எழுதுங்கள்.</p></article>
-<article><h2>ஒரு காட்சிக்கு ஒரு செயல்</h2><p>ஒரே prompt-ல் பல செயல்களைக் கேட்காமல் பிரித்துக் கேளுங்கள்.</p></article>
-</section>
+<section id="new"></section>
+<section id="tip" hidden></section>
 </main>
 <script>
 const bs=document.querySelectorAll('button');
 bs.forEach(b=>b.onclick=()=>bs.forEach(x=>{const on=x===b;x.setAttribute('aria-pressed',on);document.getElementById(x.dataset.t).hidden=!on}));
+function add(parent,tag,text){const e=document.createElement(tag);e.textContent=text||'';parent.append(e);return e}
+fetch('news.json?'+Date.now()).then(r=>r.json()).then(d=>{
+  document.getElementById('date').textContent='புதுப்பித்த தேதி: '+d.date;
+  d.news.forEach(n=>{
+    const a=add(document.getElementById('new'),'article');
+    add(a,'h2',n.title);add(a,'p','சிறப்பு: '+n.feature);add(a,'p','பயன்: '+n.use);
+    if(/^https:/.test(n.link)){const l=add(a,'p').appendChild(document.createElement('a'));l.href=n.link;l.textContent='அசல் செய்தி';l.style.color='var(--brand)'}
+  });
+  add(add(document.getElementById('tip'),'article'),'p',d.tip);
+}).catch(()=>{document.getElementById('date').textContent='செய்திகள் இன்னும் வரவில்லை.'});
 </script>
 </body>
 </html>
