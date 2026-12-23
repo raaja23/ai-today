@@ -35,6 +35,7 @@ th,td{border:1px solid var(--line);padding:8px;text-align:left}
 <button data-t="vid" aria-pressed="false">வீடியோ AI</button>
 <button data-t="cmp" aria-pressed="false">ஒப்பீடு</button>
 <button data-t="pr" aria-pressed="false">Prompt</button>
+<button data-t="free" aria-pressed="false">இலவசம்</button>
 <button data-t="tip" aria-pressed="false">டிப்ஸ்</button>
 </nav>
 <section id="new"></section>
@@ -51,6 +52,7 @@ th,td{border:1px solid var(--line);padding:8px;text-align:left}
 </table></div>
 </section>
 <section id="pr" hidden></section>
+<section id="free" hidden><p class="note">23.12.2026 அன்று பார்த்த விவரங்கள். பயன்படுத்தும் முன் சரிபார்க்கவும்.</p></section>
 <section id="tip" hidden></section>
 </main>
 <script>
@@ -69,6 +71,16 @@ P.forEach(([name,text])=>{
   add(a,'h2',name);add(a,'p',text).lang='en';
   const b=add(a,'button','Copy');
   b.onclick=()=>navigator.clipboard.writeText(text).then(()=>b.textContent='Copy ஆனது',()=>b.textContent='எழுத்தைத் தேர்ந்து copy செய்யவும்');
+});
+const F=[
+['Google Flow','தினமும் 50 இலவச credits. 720p-ல் ஒரு 10 வினாடி வீடியோவுக்குப் போதும்.','',''],
+['ChatGPT Skydive (கணினி கட்டுப்பாடு)','ChatGPT Plus, Business Standard சந்தாதாரர்களுக்கு மட்டும்: வாரம் 1 மணி நேரம் வரை கூடுதல் செலவின்றி.','2027-01-03','02.01.2027 வரை'],
+['Runway','125 இலவச credits.','','']
+];
+F.forEach(([name,text,end,label])=>{
+  if(end&&new Date()>=new Date(end+'T00:00:00'))return;
+  const a=add(document.getElementById('free'),'article');
+  add(a,'h2',name);add(a,'p',text);if(label)add(a,'p',label);
 });
 fetch('news.json?'+Date.now()).then(r=>r.json()).then(d=>{
   document.getElementById('date').textContent='புதுப்பித்த தேதி: '+d.date;
