@@ -160,6 +160,24 @@ fetch('news.json?'+Date.now()).then(r=>r.json()).then(d=>{
   data=d.news;draw();picks(d.picks);
   (d.tips||[d.tip]).forEach(t=>add(add(document.getElementById('tip'),'article'),'p',t));
 }).catch(()=>{document.getElementById('date').textContent='செய்திகள் இன்னும் வரவில்லை.'});
+fetch('compare.json?'+Date.now()).then(r=>r.json()).then(d=>{
+  const c=document.getElementById('cmp'),f=document.getElementById('free');
+  c.textContent='';f.textContent='';
+  const note='AI தானாகத் தேடி எழுதியது ('+d.date+'). பணம் கட்டும் முன் சரிபார்க்கவும்.';
+  add(c,'p',note);add(f,'p',note);
+  d.tables.forEach(t=>{
+    add(c,'h2',t.title);
+    const w=add(c,'div');w.className='wrap';
+    const tb=add(w,'table');
+    [t.cols,...t.rows].forEach((r,i)=>{const tr=add(tb,'tr');r.forEach(v=>add(tr,i?'td':'th',v))});
+  });
+  d.free.forEach(x=>{
+    if(x.until&&new Date()>new Date(x.until+'T23:59:59'))return;
+    const a=add(f,'article');add(a,'h2',x.name);add(a,'p',x.text);if(x.until)add(a,'p','கடைசி நாள்: '+x.until);
+  });
+  add(c,'h2','ஆதாரங்கள்');
+  d.sources.forEach(s=>{if(/^https:/.test(s.link))link(c,s.link,s.title)});
+}).catch(()=>{});
 </script>
 </body>
 </html>
