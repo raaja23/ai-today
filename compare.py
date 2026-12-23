@@ -10,7 +10,7 @@ Reply with JSON only:
 
 body = json.dumps({"contents": [{"parts": [{"text": PROMPT}]}], "tools": [{"google_search": {}}]}).encode()
 req = urllib.request.Request(
-    "https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent", body,
+    "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent", body,
     {"Content-Type": "application/json", "x-goog-api-key": os.environ["GEMINI_API_KEY"]})
 
 for attempt in range(3):
