@@ -88,6 +88,9 @@ const bs=document.querySelectorAll('nav button');
 bs.forEach(b=>b.onclick=()=>bs.forEach(x=>{const on=x===b;x.setAttribute('aria-pressed',on);document.getElementById(x.dataset.t).hidden=!on}));
 function add(parent,tag,text){const e=document.createElement(tag);e.textContent=text||'';parent.append(e);return e}
 const P=[
+['அன்றாடம்: கடிதம்','எங்கள் தெருவில் விளக்கு எரியவில்லை. சம்பந்தப்பட்ட அலுவலருக்கு எளிய தமிழில் ஒரு புகார்க் கடிதம் எழுதவும். விவரம் தேவைப்பட்டால் என்னிடம் கேட்கவும்.'],
+['அன்றாடம்: சமையல்','வீட்டில் அரிசி, தக்காளி, வெங்காயம், பருப்பு உள்ளன. 30 நிமிடத்தில் செய்யக்கூடிய மூன்று உணவுகளைச் சொல்லவும்.'],
+['அன்றாடம்: மோசடி சோதனை','எனக்கு வந்த இந்தச் செய்தி மோசடியாக இருக்குமா? காரணத்துடன் சொல்லவும். செய்தி: '],
 ['தமிழ்க் குரல்','இதை ஒரு அன்பான ஆசிரியர் குரலில், மெதுவாகவும் தெளிவாகவும், ஒவ்வொரு வாக்கியத்துக்கும் இடையே சிறு இடைவெளி விட்டு வாசிக்கவும்: வணக்கம் குழந்தைகளே! இன்று ஒரு புதிய கதை கேட்போம்.'],
 ['கதாபாத்திர வடிவமைப்பு','Character sheet of a 6-year-old Tamil village girl, round face, two braids with red ribbons, yellow frock. Front, side and back view, 2D cartoon style, flat colours, plain white background.'],
 ['பின்னணிக் காட்சி','Wide background of a Tamil village government school playground in the morning, neem tree, tiled-roof classroom, soft 2D storybook style, bright colours, no people, no text, 16:9.'],
@@ -97,7 +100,7 @@ const P=[
 ];
 P.forEach(([name,text])=>{
   const a=add(document.getElementById('pr'),'article');
-  add(a,'h2',name);add(a,'p',text).lang=name==='தமிழ்க் குரல்'?'ta':'en';
+  add(a,'h2',name);add(a,'p',text).lang=/[\u0B80-\u0BFF]/.test(text)?'ta':'en';
   const b=add(a,'button','Copy');
   b.onclick=()=>navigator.clipboard.writeText(text).then(()=>b.textContent='Copy ஆனது',()=>b.textContent='எழுத்தைத் தேர்ந்து copy செய்யவும்');
 });
@@ -139,7 +142,7 @@ draw();
 fetch('news.json?'+Date.now()).then(r=>r.json()).then(d=>{
   document.getElementById('date').textContent='புதுப்பித்த தேதி: '+d.date;
   data=d.news;draw();
-  add(add(document.getElementById('tip'),'article'),'p',d.tip);
+  (d.tips||[d.tip]).forEach(t=>add(add(document.getElementById('tip'),'article'),'p',t));
 }).catch(()=>{document.getElementById('date').textContent='செய்திகள் இன்னும் வரவில்லை.'});
 </script>
 </body>

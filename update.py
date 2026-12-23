@@ -23,12 +23,13 @@ def local(el):
 
 VIDEO = "https://news.google.com/rss/search?q=AI+video+generator+when:7d&hl=en-IN&gl=IN&ceid=IN:en"
 FEEDS.append(VIDEO)
+FEEDS.append("https://news.google.com/rss/search?q=AI+new+feature+users+when:2d&hl=en-IN&gl=IN&ceid=IN:en")
 
 news = []
 for feed in FEEDS:
     try:
         entries = [e for e in ET.fromstring(get(feed)).iter() if local(e) in ("item", "entry")]
-        for e in entries[:4 if feed == VIDEO else 2]:
+        for e in entries[:5 if "new+feature" in feed else 2]:
             f = {local(c): c for c in e}
             def text(name):
                 return (f[name].text or "").strip() if name in f else ""
@@ -41,10 +42,19 @@ for feed in FEEDS:
 if not news:
     raise SystemExit("No news found")
 
+old = {}
+if os.path.exists("news.json"):
+    with open("news.json", encoding="utf-8") as fh:
+        old = json.load(fh)
+past = old.get("tips", [])
+topics = ["படிப்பு", "வீட்டு வேலை, சமையல்", "அலுவலகக் கடிதம், விண்ணப்பம்", "விவசாயம், சிறு தொழில்", "பணப் பாதுகாப்பு, மோசடி தவிர்ப்பு", "பயணம்", "மொழிபெயர்ப்பு"]
+topic = topics[datetime.date.today().toordinal() % len(topics)]
+
 prompt = """கீழே உள்ள AI செய்திகளை எளிய தமிழில் எழுதுங்கள். கொடுத்த தகவலை மட்டும் பயன்படுத்துங்கள்; எதையும் ஊகிக்க வேண்டாம்.
-JSON மட்டும்: {"news":[{"title":"","id":0,"feature":"","use":""}],"tip":""}
-ஒவ்வொரு செய்தியின் id-ஐயும் மாற்றாமல் தாருங்கள். tip: AI வீடியோ அல்லது படம் உருவாக்குவதற்கு ஒரு பயனுள்ள குறிப்பு.
-""" + json.dumps(news, ensure_ascii=False)
+JSON மட்டும்: {"news":[{"title":"","id":0,"feature":"","use":""}],"tips":[""]}
+ஒவ்வொரு செய்தியின் id-ஐயும் மாற்றாமல் தாருங்கள். use: சாதாரண மனிதர் அன்றாட வாழ்க்கையில் இதை எப்படிப் பயன்படுத்தலாம் என்று ஓர் எளிய உதாரணம். பொருந்தாவிட்டால் அப்படியே சொல்லுங்கள்.
+tips: கொடுக்கப்பட்ட தலைப்பில் 3 புதிய, நடைமுறை AI குறிப்புகள், ஒவ்வொன்றிலும் ஒரு மாதிரி கேள்வி. பழைய குறிப்புகளைத் திரும்பச் சொல்ல வேண்டாம்.
+""" + json.dumps(news, ensure_ascii=False) + "\nதலைப்பு: " + topic + "\nபழைய குறிப்புகள்: " + json.dumps(past[:21], ensure_ascii=False)
 
 body = {"contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {"responseMimeType": "application/json"}}
@@ -58,12 +68,11 @@ for n in out["news"]:
     n["link"], n["video"] = src["link"], src["video"]
 ist = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 out["date"] = datetime.datetime.now(ist).strftime("%d.%m.%Y")
+out["tips"] = out.get("tips", [])[:3] + past[:27]
 # keep older news for search
 if os.path.exists("news.json"):
-    with open("news.json", encoding="utf-8") as fh:
-        old = json.load(fh).get("news", [])
     seen = {n["link"] for n in out["news"]}
-    out["news"] += [n for n in old if n.get("link") not in seen]
+    out["news"] += [n for n in old.get("news", []) if n.get("link") not in seen]
 out["news"] = out["news"][:60]
 with open("news.json", "w", encoding="utf-8") as fh:
     json.dump(out, fh, ensure_ascii=False, indent=1)
