@@ -1,60 +1,108 @@
 {
  "news": [
   {
-   "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+   "title": "நிதிச் சேவைகளுக்கான புதிய ChatGPT, GPT-6.3 Astra உடன் மேம்படுகிறது",
    "id": 0,
-   "feature": "GPT-6.3 அஸ்ட்ராவுடன் நிதி சேவைகளுக்கான புதிய சாட்ஜிபிடி மிகவும் புத்திசாலித்தனமாக மாறியுள்ளது. இது சிறந்த நிதி பகுத்தறிவு, மேம்படுத்தப்பட்ட நிதி தேடல், நிறுவன ஸ்கிரீனிங் கருவிகள் மற்றும் விரிவான நிதி தரவுகளை வழங்குகிறது.",
+   "feature": "வலுவான நிதிச் சிந்தனை, மேம்படுத்தப்பட்ட நிதித் தேடல், நிறுவன ஸ்கிரீனிங் கருவிகள் மற்றும் விரிவாக்கப்பட்ட நிதித் தரவுகள்.",
    "use": "பொருந்தாது",
    "link": "https://openai.com/index/chatgpt-financial-services-updates",
    "video": false
   },
   {
-   "title": "An update on OpenAI’s approach to safety cases",
+   "title": "OpenAI இன் பாதுகாப்பு வழக்குகள் குறித்த ஒரு புதுப்பிப்பு",
    "id": 1,
-   "feature": "பயிற்சி ஓட்டத்தை எப்போது தொடங்குவது அல்லது இடைநிறுத்துவது என்பதைத் தீர்மானிக்க ஓபன்ஏஐ பாதுகாப்பு வழக்குகளைப் பயன்படுத்துகிறது. அணிகள் சீரமைப்பு, கட்டுப்பாடு மற்றும் கண்காணிப்பை எவ்வாறு மதிப்பிடுகின்றன என்பதை இது விளக்குகிறது.",
+   "feature": "பயிற்சி ஓட்டத்தைத் எப்போது தொடங்குவது அல்லது இடைநிறுத்துவது என்பதை முடிவு செய்ய பாதுகாப்பு வழக்குகள் பயன்படுத்தப்படுகின்றன.",
    "use": "பொருந்தாது",
    "link": "https://openai.com/index/openai-safety-cases-update",
    "video": false
   },
   {
-   "title": "70 of our most helpful tips and prompts of 2026",
+   "title": "2026 இன் எங்கள் மிகவும் பயனுள்ள 70 குறிப்புகள் மற்றும் ப்ராம்ப்ட்கள்",
    "id": 2,
-   "feature": "ஜெமினி, ஜெமினி நோட்புக், தேடலில் உள்ள AI பயன்முறை, கூகுள் போட்டோஸ் மற்றும் பலவற்றிற்காக 2026 ஆம் ஆண்டின் கூகுளின் 70 மிகவும் பயனுள்ள AI குறிப்புகள் மற்றும் தூண்டுதல்கள் இங்கே கொடுக்கப்பட்டுள்ளன.",
+   "feature": "Gemini, Gemini Notebook, AI Mode in Search, Google Photos போன்றவற்றுக்கான 70 குறிப்புகள் மற்றும் ப்ராம்ப்ட்கள்.",
    "use": "பொருந்தாது",
    "link": "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/",
    "video": false
   },
   {
-   "title": "Google’s 2026 year in review: Research breakthroughs for the agentic era",
+   "title": "கூகுளின் 2026 ஆண்டுத் მიმოலக் கு: முகவர் சகாப்தத்திற்கான ஆராய்ச்சி வெற்றிகள்",
    "id": 3,
-   "feature": "மக்கள் வேலை செய்யும், உருவாக்கும் மற்றும் சிக்கல்களைத் தீர்க்கும் விதத்தை மாற்றியமைத்த கூகுளின் ஒரு வருட முன்னேற்றத்தை இது திரும்பிப் பார்க்கிறது.",
+   "feature": "மக்கள் வேலை செய்யும், உருவாக்கும் மற்றும் சிக்கல்களைத் தீர்க்கும் முறையை மாற்றியமைத்த முன்னேற்றங்கள்.",
    "use": "பொருந்தாது",
    "link": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/",
    "video": false
   },
   {
-   "title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
+   "title": "DFlash2 டிராஃப்டர்களுடன் மடிக்கணினிகள் மற்றும் தொலைபேசிகளில் 4.5x வரை வேகமான LFM3",
    "id": 4,
-   "feature": "DFlash2 டிராப்டர்கள் மூலம் மடிக்கணினிகள் மற்றும் தொலைபேசிகளில் 4.5x வரை வேகமான LFM3 செயல்படுகிறது.",
+   "feature": "மடிக்கணினிகள் மற்றும் தொலைபேசிகளில் வேகமாக இயங்கும் LFM3.",
    "use": "பொருந்தாது",
    "link": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
    "video": false
   },
   {
-   "title": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
+   "title": "ப்ராம்ப்ட்டிலிருந்து செயல் வரை: Isaac Sim மற்றும் Jetson Orin Nano இல் Microduck இன் முகவர் கட்டுப்பாடு",
    "id": 5,
-   "feature": "ஐசாக் சிம் மற்றும் ஜெட்சன் ஓரின் நானோவில் மைக்ரோடக்கின் ஏஜென்டிக் கட்டுப்பாடு குறித்த செய்தி இது.",
+   "feature": "Isaac Sim மற்றும் Jetson Orin Nano இல் முகவர் கட்டுப்பாடு.",
    "use": "பொருந்தாது",
    "link": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
    "video": false
   },
   {
-   "title": "No Camera, No Editing: Remipop Launches AI Video Generator and Opens Its First Christmas Challenge - Business Insider",
+   "title": "கேமரா இல்லை, எடிட்டிங் இல்லை: Remipop AI வீடியோ ஜெனரேட்டரைத் தொடங்குகிறது மற்றும் அதன் முதல் கிறிஸ்துமஸ் சவாலைத் திறக்கிறது",
    "id": 6,
-   "feature": "ரெமிபாப் AI வீடியோ ஜெனரேட்டரைத் தொடங்கி அதன் முதல் கிறிஸ்மஸ் சவாலைத் திறந்துள்ளது.",
+   "feature": "AI வீடியோ ஜெனரேட்டர் மற்றும் கிறிஸ்துமஸ் சவால்.",
    "use": "பொருந்தாது",
    "link": "https://news.google.com/rss/articles/CBMihwJBVV95cUxQNElYenIyVzhIMFN1NTFJUkI4MXNubmk4TzVKQTR0ajR3QThCd18xSWZFbEdCeXhpTjBiU1RQNnRKR2EzTngyX2h3SEEwdzR0M090Wl9LN2RoU2pIYTh2WEI0QnBPUjlmb01OUlZ3aEZqbVNsWTZEU21hSTY0bFY3cGxIWF9nenoyTURqLU51d19sTndReXZRTGx2WDM3LTBDbVpTc3B4OVpwMjVBMUdIRGkwcTNhTFVVbWhjRE5wc1RwZXhZM21vZkJqbjNVSW9TcG1IZlJ0THptckVtZUtuZlRQZ3lhRndfTDRIRVQtWkJiajdNUGVnTkQyOWY4cGw5Y3Z3eW1JTQ?oc=5",
    "video": true
+  },
+  {
+   "title": "Meta AI வீடியோ ஜெனரேட்டர்: இது எவ்வாறு செயல்படுகிறது & இது இலவசமா (2026)",
+   "id": 7,
+   "feature": "Meta AI வீடியோ ஜெனரேட்டர் மற்றும் அது எவ்வாறு செயல்படுகிறது.",
+   "use": "பொருந்தாது",
+   "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBvLXMxWUdGcU9neXd3Z1c2V3VEV0VhNEVLTjdicWhYcVFTcnZ5ZlpqQm9FVXRFVUdxNGdPeGFyRXBhRE1TWUFuVjhZSUJWcHhKQzE0Y3pGQQ?oc=5",
+   "video": true
+  },
+  {
+   "title": "Oppo இந்தியாவில் AI மோசடி பாதுகாப்பு மற்றும் Manus ஒருங்கிணைப்புடன் ColorOS 17 திசம்பர் புதுப்பிப்பை வெளியிடுகிறது",
+   "id": 8,
+   "feature": "AI மோசடி பாதுகாப்பு மற்றும் Manus ஒருங்கிணைப்பு.",
+   "use": "உங்கள் தொலைபேசியில் உள்ள AI மோசடி பாதுகாப்பு அம்சத்தைப் பயன்படுத்தி சந்தேகத்திற்கிடமான அழைப்புகளிலிருந்து உங்களைப் பாதுகாத்துக் கொள்ளலாம்.",
+   "link": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxPVkE3M3RmTXROMjlOa3Q0ODVlU3g1VDNoNjRreGdXLU5Yam1Qb1ROWEVKMkN2WkU0UjVRQUxaNHMtbC10amk2b1BiRkVnZEhyWmNNNEVxemI4V1RxbExEajhrb01qa3N4eWFFbVFUUmNMYVEzRGFySXpSTVBuTkJiNXhoWk9vcFZ1RGxyQUx2NThXUFY0V2pkeEpIUE4zbm9pQXZ5NFVfcnl0UlBzN3ZGRkROdWNYMXBCcWtvRzQydEJBYXdpYmYxbUVjcUJwY0U4Xy1FR3J3NHpJSG5TcXZXc2RkWFFfdmNOR0NDR3ZqaFI2LThR0gH6AUFVX3lxTFBFQm5yNzlBM0QycE5hbVQ4ZHl3VnVZYlVqQnI1Mk9RZFZ5cG1PWmlVdmhfc1dYd1N2UEVfU1FUb2taUHdyVzVuYllWakplYjRTQ1U0UVhDOWFzUkhXTkdwc0ctVjlmMjFITHZ0LUF1RndvT29QWWFhTzZBanJfb3A0cjFjQzVDSUtqVE9OalJucHFMSll5d29vQ01nMW5mcEkwdS1nQ2VMWEgtU3hpYkZYeGJnNllKUk5HMExiei1QNGdYWXlfNDhlVkpTSkNfUVRZR1V6dk1VeXZzQU4ybm82cGE3ejFaMzNzTFZKc0UzWkQwVnhXcVVFVHc?oc=5",
+   "video": false
+  },
+  {
+   "title": "Spotify புதிய AI பிளேலிஸ்ட் அம்சத்தைச் சோதிக்கிறது, ஆனால் பயனர்கள் தேடல் பட்டியில் அது செய்வதை விரும்பவில்லை",
+   "id": 9,
+   "feature": "புதிய AI பிளேலிஸ்ட் அம்சம்.",
+   "use": "பொருந்தாது",
+   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOVDRvQ0hrTE9rRnNhRlJ2VHVLS19xRVZqdmdDcHlqYzE3UW5sWkE2RTJaekxnZ19rU0NKaVdxcnRIUThjVmFiNTJRQ0YtOTNWeDF4M0pBN1pkS2hoelJ1aFhXMWlSMHN4UHl2UnJIbHJNRXp2OGNJMVd5dzdZUUN6OG45X0R6R2RlcjRhWmN1ekwyeGlrak11Z0Ztbm1nZmdZelRuSA?oc=5",
+   "video": false
+  },
+  {
+   "title": "Meta Muse Network ஐத் தொடங்குகிறது, AI முகவர்கள் ஒருவருக்கொருவர் பணிகள் & திட்டங்களை ஒருங்கிணைக்க உதவுகிறது",
+   "id": 10,
+   "feature": "AI முகவர்கள் ஒருவருக்கொருவர் பணிகள் மற்றும் திட்டங்களை ஒருங்கிணைக்க உதவுகிறது.",
+   "use": "பொருந்தாது",
+   "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQRl9TYndYS1JYcUZaLW5pcFJhOXRxbzRuRVpfUGRubkFGVnktNjJTMkxDWC1MMjk2NjE2Qm5nN1ZqRWdxRENxazJZSHR1SG5KcTFVdW92MmllQmYxOXhCWEYtY0dLUUhjQWI1bW5jUGtZQlB6c0cwWGlRS2htOV9iVXl0UHZueTRBT2lMN1lwNm1PX2VxX09POU1yNlpHQXhSYlJzOEpDYWtnS0tHYWNKVU9KTmhZQXNtYUg1YnhtT1FSb2otOFFPbFhPMmdBVjRyWXZzV0Q0dzJOX2pDQU5mSjln0gHoAUFVX3lxTE1HazhyYUJheS1PZFFjQ3BrcHBhY2F6RU1FeU1aZG5KQnpwd3g0MG02TGppcmR5NHVhQ1FlT2g4RmtIdlpKR1JKdC1aREtPSFNPWDkxa3JFU0d0dmtpWldvNTk4LS1rT2FpeDc3WnY1NjJWYWp5SG1mWlFhNGFNMmlSclFsWjVJT3dOSVp4UFgzc1BEYVhiVGtoZmUxZ21Ya29BXzhTdHpKTjljc2Fhem85RWppeU9hb2NvYVcxRUFtUkl2SmpGd2I0YkhJRGFPZ3hCTXU4WlJvTWRfemE3azBoVzBnZDl2ZVU?oc=5",
+   "video": false
+  },
+  {
+   "title": "Meta புதிய Muse Network அம்சத்துடன் AI முகவர்களை சமூகமயமாக்குகிறது",
+   "id": 11,
+   "feature": "AI முகவர்களை சமூகமயமாக்கும் Muse Network அம்சம்.",
+   "use": "பொருந்தாது",
+   "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOXzFLMzhGUlRIa01SX0RRcmRSejgyN19qTmJNU2lvc0NLaDY0YlBCcGxVYVh4WHFZSmlSUGFid3Zwd1M3em5jNVMySTBpT0RpYmxoVXVxSVRvWlU4M3JGb1lNLUxvbm9PbTRMQk1jb1Y3TlVKQnlCVEU4WkNCdmFlZG1ZbzlTQ3g2TU5HcW1US0FrQ1d4UklWNkpoRDk5d2Q4bVJwMzIyY2o?oc=5",
+   "video": false
+  },
+  {
+   "title": "VideoProc Converter AI V9.0.1 புதிய அம்சங்கள் மற்றும் தொடர்ச்சியான மேம்பாடுகளுடன் வெளிவருகிறது",
+   "id": 12,
+   "feature": "புதிய அம்சங்கள் மற்றும் தொடர்ச்சியான மேம்பாடுகள்.",
+   "use": "பொருந்தாது",
+   "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPMUhGY0YzUmF4TlZ3UFhMN3BXakF1QmhrTU0wNHpaZmo4VDFEdVNTd19MOHpnd19CMDViYWg3cUdwVDF0NnYzWGh5NmpCeVA3Slh5ZUZqNkx6elJodjR2Mk9JQlY1ZGZleER4dG5hdHBaaWszUUFKV0dPNWlTVjNORmZocllzZEdhb1pHQnJrdElXSzZfX3hkZm00WG4tNGY2UFVsZ2stbVlBQkNCX3A0U2NocGtjblVPZkM1by1hWWItUkpfdHVkNU41aHM1TFd3WFhrRnd1d1pqQmlEVVE?oc=5",
+   "video": false
   },
   {
    "title": "Best Free AI Video Generators 2026: Daily Credits Compared - Fello AI",
@@ -63,46 +111,6 @@
    "use": "பொருந்தாது",
    "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE05R1VuQ3ZaMFdnZUJOZTVCc25ibHlfSWJIa0dfTHpabVlaVzdsUXVQeEhpY2VEQzd0b0pRV2dBQTFEUXB5MmVJemphaG1VWUFXY1VPblhOWlN1LUxZd0tn?oc=5",
    "video": true
-  },
-  {
-   "title": "Oppo rolls out ColorOS 17 December update in India with AI scam protection and Manus integration - Livemint",
-   "id": 8,
-   "feature": "ஒப்போ இந்தியாவில் கலர்ஓஎஸ் 17 டிசம்பர் புதுப்பிப்பை AI மோசடி பாதுகாப்பு மற்றும் மேனுஸ் ஒருங்கிணைப்புடன் வெளியிட்டுள்ளது.",
-   "use": "பொருந்தாது",
-   "link": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxPVkE3M3RmTXROMjlOa3Q0ODVlU3g1VDNoNjRreGdXLU5Yam1Qb1ROWEVKMkN2WkU0UjVRQUxaNHMtbC10amk2b1BiRkVnZEhyWmNNNEVxemI4V1RxbExEajhrb01qa3N4eWFFbVFUUmNMYVEzRGFySXpSTVBuTkJiNXhoWk9vcFZ1RGxyQUx2NThXUFY0V2pkeEpIUE4zbm9pQXZ5NFVfcnl0UlBzN3ZGRkROdWNYMXBCcWtvRzQydEJBYXdpYmYxbUVjcUJwY0U4Xy1FR3J3NHpJSG5TcXZXc2RkWFFfdmNOR0NDR3ZqaFI2LThR0gH6AUFVX3lxTFBFQm5yNzlBM0QycE5hbVQ4ZHl3VnVZYlVqQnI1Mk9RZFZ5cG1PWmlVdmhfc1dYd1N2UEVfU1FUb2taUHdyVzVuYllWakplYjRTQ1U0UVhDOWFzUkhXTkdwc0ctVjlmMjFITHZ0LUF1RndvT29QWWFhTzZBanJfb3A0cjFjQzVDSUtqVE9OalJucHFMSll5d29vQ01nMW5mcEkwdS1nQ2VMWEgtU3hpYkZYeGJnNllKUk5HMExiei1QNGdYWXlfNDhlVkpTSkNfUVRZR1V6dk1VeXZzQU4ybm82cGE3ejFaMzNzTFZKc0UzWkQwVnhXcVVFVHc?oc=5",
-   "video": false
-  },
-  {
-   "title": "Spotify Is Testing A New AI Playlist Feature, But Users Don't Like What It Does To The Search Bar - Gizbot",
-   "id": 9,
-   "feature": "ஸ்பாட்டிஃபை புதிய AI பிளேலிஸ்ட் அம்சத்தைச் சோதித்து வருகிறது, ஆனால் பயனர்கள் அதன் தேடல் பட்டி மாற்றத்தை விரும்பவில்லை.",
-   "use": "பொருந்தாது",
-   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOVDRvQ0hrTE9rRnNhRlJ2VHVLS19xRVZqdmdDcHlqYzE3UW5sWkE2RTJaekxnZ19rU0NKaVdxcnRIUThjVmFiNTJRQ0YtOTNWeDF4M0pBN1pkS2hoelJ1aFhXMWlSMHN4UHl2UnJIbHJNRXp2OGNJMVd5dzdZUUN6OG45X0R6R2RlcjRhWmN1ekwyeGlrak11Z0Ztbm1nZmdZelRuSA?oc=5",
-   "video": false
-  },
-  {
-   "title": "Meta launches Muse Network, enables AI agents to coordinate tasks & plans with each other - The Financial Express",
-   "id": 10,
-   "feature": "மெட்டா மியூஸ் நெட்வொர்க்கைத் தொடங்கியுள்ளது, இது AI ஏஜெண்டுகள் அவற்றுக்கிடையே பணிகளையும் திட்டங்களையும் ஒருங்கிணைக்க உதவுகிறது.",
-   "use": "பொருந்தாது",
-   "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQRl9TYndYS1JYcUZaLW5pcFJhOXRxbzRuRVpfUGRubkFGVnktNjJTMkxDWC1MMjk2NjE2Qm5nN1ZqRWdxRENxazJZSHR1SG5KcTFVdW92MmllQmYxOXhCWEYtY0dLUUhjQWI1bW5jUGtZQlB6c0cwWGlRS2htOV9iVXl0UHZueTRBT2lMN1lwNm1PX2VxX09POU1yNlpHQXhSYlJzOEpDYWtnS0tHYWNKVU9KTmhZQXNtYUg1YnhtT1FSb2otOFFPbFhPMmdBVjRyWXZzV0Q0dzJOX2pDQU5mSjln0gHoAUFVX3lxTE1HazhyYUJheS1PZFFjQ3BrcHBhY2F6RU1FeU1aZG5KQnpwd3g0MG02TGppcmR5NHVhQ1FlT2g4RmtIdlpKR1JKdC1aREtPSFNPWDkxa3JFU0d0dmtpWldvNTk4LS1rT2FpeDc3WnY1NjJWYWp5SG1mWlFhNGFNMmlSclFsWjVJT3dOSVp4UFgzc1BEYVhiVGtoZmUxZ21Ya29BXzhTdHpKTjljc2Fhem85RWppeU9hb2NvYVcxRUFtUkl2SmpGd2I0YkhJRGFPZ3hCTXU4WlJvTWRfemE3azBoVzBnZDl2ZVU?oc=5",
-   "video": false
-  },
-  {
-   "title": "Meta takes AI agents social with new Muse Network feature - NewsBytes",
-   "id": 11,
-   "feature": "புதிய மியூஸ் நெட்வொர்க் அம்சம் மூலம் மெட்டா AI ஏஜெண்டுகளை சமூகமயமாக்குகிறது.",
-   "use": "பொருந்தாது",
-   "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOXzFLMzhGUlRIa01SX0RRcmRSejgyN19qTmJNU2lvc0NLaDY0YlBCcGxVYVh4WHFZSmlSUGFid3Zwd1M3em5jNVMySTBpT0RpYmxoVXVxSVRvWlU4M3JGb1lNLUxvbm9PbTRMQk1jb1Y3TlVKQnlCVEU4WkNCdmFlZG1ZbzlTQ3g2TU5HcW1US0FrQ1d4UklWNkpoRDk5d2Q4bVJwMzIyY2o?oc=5",
-   "video": false
-  },
-  {
-   "title": "VideoProc Converter AI V9.0.1 Rolls Out with New Features and Ongoing Improvements - MetroWest Daily News",
-   "id": 12,
-   "feature": "VideoProc கன்வெர்ட்டர் AI V9.0.1 புதிய அம்சங்கள் மற்றும் தொடர்ச்சியான மேம்பாடுகளுடன் வெளியிடப்பட்டுள்ளது.",
-   "use": "பொருந்தாது",
-   "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPMUhGY0YzUmF4TlZ3UFhMN3BXakF1QmhrTU0wNHpaZmo4VDFEdVNTd19MOHpnd19CMDViYWg3cUdwVDF0NnYzWGh5NmpCeVA3Slh5ZUZqNkx6elJodjR2Mk9JQlY1ZGZleER4dG5hdHBaaWszUUFKV0dPNWlTVjNORmZocllzZEdhb1pHQnJrdElXSzZfX3hkZm00WG4tNGY2UFVsZ2stbVlBQkNCX3A0U2NocGtjblVPZkM1by1hWWItUkpfdHVkNU41aHM1TFd3WFhrRnd1d1pqQmlEVVE?oc=5",
-   "video": false
   },
   {
    "title": "ஒலியுடன் கூடிய சிறந்த AI வீடியோ ஜெனரேட்டர்கள்",
@@ -122,9 +130,21 @@
   }
  ],
  "tips": [
+  "விவசாயத்தில் AI மூலம் நீர்ப்பாசன நேரத்தைத் திட்டமிடுவது எப்படி? மாதிரி கேள்வி: 'எனது நிலத்தில் உள்ள மண்ணின் ஈரப்பதத்தின் அடிப்படையில், வாரத்திற்கு எத்தனை முறை தண்ணீர் பாய்ச்ச வேண்டும்?'",
+  "சிறு தொழிலில் வாடிக்கையாளர் புகார்களுக்கு AI உதவியுடன் கனிவான பதில் அளிப்பது எப்படி? மாதிரி கேள்வி: 'எனது கடைப் பொருளின் தரம் குறித்து அதிருப்தி தெரிவிக்கும் வாடிக்கையாளருக்கு தமிழில் கனிவாகப் பதிலளிக்கும் குறுஞ்செய்தியை எழுது.'",
+  "விவசாய நிலத்தில் களைகளை அகற்ற AI-ஐ எவ்வாறு பயன்படுத்துவது? மாதிரி கேள்வி: 'எனது பயிரைச் சுற்றியுள்ள களைகளை இயற்கையான முறையில் கட்டுப்படுத்த என்ன வழிகள் உள்ளன?'",
   "விவசாயத்தில் உரச் செலவைக் குறைக்க AI-ஐ எவ்வாறு பயன்படுத்துவது? மாதிரி கேள்வி: 'எனது நிலத்தில் பயிரிடப்பட்டுள்ள பயிரின் வகைக்கு ஏற்ப, எந்த உரத்தை எவ்வளவு அளவு பயன்படுத்தினால் செலவைக் குறைக்கலாம்?'",
   "சிறு தொழிலில் வாடிக்கையாளர்களை ஈர்க்க AI மூலம் விளம்பர வாசகங்களை உருவாக்குவது எப்படி? மாதிரி கேள்வி: 'எனது சிறு தொழில் கடைப் பொருட்களுக்கு வாடிக்கையாளர்களை ஈர்க்கும் வகையில் சுவாரஸ்யமான 3 விளம்பர வாசகங்களை தமிழில் எழுது.'",
   "விவசாயத்தில் பூச்சி தாக்குதலை முன்கூட்டியே கண்டறிய AI-ஐ எப்படிப் பயன்படுத்துவது? மாதிரி கேள்வி: 'எனது பயிரில் உள்ள இலைகளில் சிறிய துளைகள் உள்ளன, இது என்ன பூச்சித் தாக்குதலாக இருக்கக்கூடும், இதற்கு எளிய தீர்வு என்ன?'"
+ ],
+ "picks": [
+  {
+   "job": "தொலைபேசியில் மோசடி பாதுகாப்பைப் பெறுதல்",
+   "tool": "Oppo ColorOS 17 இன் AI scam protection",
+   "why": "Oppo இந்தியாவில் AI மோசடி பாதுகாப்புடன் திசம்பர் புதுப்பிப்பை வெளியிடுகிறது.",
+   "id": 8,
+   "link": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxPVkE3M3RmTXROMjlOa3Q0ODVlU3g1VDNoNjRreGdXLU5Yam1Qb1ROWEVKMkN2WkU0UjVRQUxaNHMtbC10amk2b1BiRkVnZEhyWmNNNEVxemI4V1RxbExEajhrb01qa3N4eWFFbVFUUmNMYVEzRGFySXpSTVBuTkJiNXhoWk9vcFZ1RGxyQUx2NThXUFY0V2pkeEpIUE4zbm9pQXZ5NFVfcnl0UlBzN3ZGRkROdWNYMXBCcWtvRzQydEJBYXdpYmYxbUVjcUJwY0U4Xy1FR3J3NHpJSG5TcXZXc2RkWFFfdmNOR0NDR3ZqaFI2LThR0gH6AUFVX3lxTFBFQm5yNzlBM0QycE5hbVQ4ZHl3VnVZYlVqQnI1Mk9RZFZ5cG1PWmlVdmhfc1dYd1N2UEVfU1FUb2taUHdyVzVuYllWakplYjRTQ1U0UVhDOWFzUkhXTkdwc0ctVjlmMjFITHZ0LUF1RndvT29QWWFhTzZBanJfb3A0cjFjQzVDSUtqVE9OalJucHFMSll5d29vQ01nMW5mcEkwdS1nQ2VMWEgtU3hpYkZYeGJnNllKUk5HMExiei1QNGdYWXlfNDhlVkpTSkNfUVRZR1V6dk1VeXZzQU4ybm82cGE3ejFaMzNzTFZKc0UzWkQwVnhXcVVFVHc?oc=5"
+  }
  ],
  "date": "23.12.2026"
 }
