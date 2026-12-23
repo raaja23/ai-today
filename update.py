@@ -21,16 +21,19 @@ def get(url, data=None, headers={}):
 def local(el):
     return el.tag.split("}")[-1]
 
+VIDEO = "https://news.google.com/rss/search?q=AI+video+generator+when:7d&hl=en-IN&gl=IN&ceid=IN:en"
+FEEDS.append(VIDEO)
+
 news = []
 for feed in FEEDS:
     try:
         entries = [e for e in ET.fromstring(get(feed)).iter() if local(e) in ("item", "entry")]
-        for e in entries[:2]:
+        for e in entries[:4 if feed == VIDEO else 2]:
             f = {local(c): c for c in e}
             def text(name):
                 return (f[name].text or "").strip() if name in f else ""
             link = text("link") or (f["link"].get("href", "") if "link" in f else "")
-            news.append({"title": text("title"), "link": link,
+            news.append({"id": len(news), "video": feed == VIDEO, "title": text("title"), "link": link,
                          "about": (text("description") or text("summary"))[:300]})
     except Exception as err:
         print("skipped", feed, err)
@@ -39,8 +42,8 @@ if not news:
     raise SystemExit("No news found")
 
 prompt = """கீழே உள்ள AI செய்திகளை எளிய தமிழில் எழுதுங்கள். கொடுத்த தகவலை மட்டும் பயன்படுத்துங்கள்; எதையும் ஊகிக்க வேண்டாம்.
-JSON மட்டும்: {"news":[{"title":"","feature":"","use":"","link":""}],"tip":""}
-link-ஐ மாற்றாமல் தாருங்கள். tip: AI வீடியோ அல்லது படம் உருவாக்குவதற்கு ஒரு பயனுள்ள குறிப்பு.
+JSON மட்டும்: {"news":[{"title":"","id":0,"feature":"","use":""}],"tip":""}
+ஒவ்வொரு செய்தியின் id-ஐயும் மாற்றாமல் தாருங்கள். tip: AI வீடியோ அல்லது படம் உருவாக்குவதற்கு ஒரு பயனுள்ள குறிப்பு.
 """ + json.dumps(news, ensure_ascii=False)
 
 body = {"contents": [{"parts": [{"text": prompt}]}],
@@ -50,6 +53,9 @@ reply = json.loads(get(
     json.dumps(body).encode(),
     {"Content-Type": "application/json", "x-goog-api-key": os.environ["GEMINI_API_KEY"]}))
 out = json.loads(reply["candidates"][0]["content"]["parts"][0]["text"])
+for n in out["news"]:
+    src = news[int(n["id"])]
+    n["link"], n["video"] = src["link"], src["video"]
 ist = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 out["date"] = datetime.datetime.now(ist).strftime("%d.%m.%Y")
 with open("news.json", "w", encoding="utf-8") as fh:
