@@ -1,4 +1,4 @@
-import json, os, time, urllib.request, datetime
+import html, re, json, os, time, urllib.request, datetime
 import xml.etree.ElementTree as ET
 
 FEEDS = [
@@ -23,13 +23,13 @@ def local(el):
 
 VIDEO = "https://news.google.com/rss/search?q=AI+video+generator+when:7d&hl=en-IN&gl=IN&ceid=IN:en"
 FEEDS.append(VIDEO)
-FEEDS.append("https://news.google.com/rss/search?q=AI+new+feature+users+when:2d&hl=en-IN&gl=IN&ceid=IN:en")
+FEEDS.append("https://techcrunch.com/category/artificial-intelligence/feed/")
 
 news = []
 for feed in FEEDS:
     try:
         entries = [e for e in ET.fromstring(get(feed)).iter() if local(e) in ("item", "entry")]
-        for e in entries[:5 if "new+feature" in feed else 2]:
+        for e in entries[:5 if "techcrunch" in feed else 2]:
             f = {local(c): c for c in e}
             def text(name):
                 return (f[name].text or "").strip() if name in f else ""
@@ -38,6 +38,19 @@ for feed in FEEDS:
                          "about": (text("description") or text("summary"))[:300]})
     except Exception as err:
         print("skipped", feed, err)
+
+# read the article itself so the summary has enough detail
+for n in news:
+    n["text"] = ""
+    if "news.google.com" in n["link"]:
+        continue
+    try:
+        req = urllib.request.Request(n["link"], headers={"User-Agent": "Mozilla/5.0"})
+        page = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "ignore")
+        paras = re.findall(r"<p[\s>].*?</p>", page, re.S)
+        n["text"] = html.unescape(re.sub(r"<[^>]+>", "", " ".join(paras)))[:3000]
+    except Exception as err:
+        print("no article text", n["link"], err)
 
 if not news:
     raise SystemExit("No news found")
@@ -51,8 +64,9 @@ topics = ["படிப்பு", "வீட்டு வேலை, சமை�
 topic = topics[datetime.date.today().toordinal() % len(topics)]
 
 prompt = """கீழே உள்ள AI செய்திகளை எளிய தமிழில் எழுதுங்கள். கொடுத்த தகவலை மட்டும் பயன்படுத்துங்கள்; எதையும் ஊகிக்க வேண்டாம்.
-JSON மட்டும்: {"news":[{"title":"","id":0,"feature":"","use":""}],"tips":[""],"picks":[{"job":"","tool":"","why":"","id":0}]}
+JSON மட்டும்: {"news":[{"title":"","id":0,"summary":"","feature":"","use":""}],"tips":[""],"picks":[{"job":"","tool":"","why":"","id":0}]}
 ஒவ்வொரு செய்தியின் id-ஐயும் மாற்றாமல் தாருங்கள். use: சாதாரண மனிதர் அன்றாட வாழ்க்கையில் இதை எப்படிப் பயன்படுத்தலாம் என்று ஓர் எளிய உதாரணம். பொருந்தாவிட்டால் அப்படியே சொல்லுங்கள்.
+summary: என்ன நடந்தது, என்ன புதியது, யாருக்குக் கிடைக்கும், விலை, ஏன் முக்கியம் என்று எளிய தமிழில் 6 முதல் 8 வாக்கியங்கள். மூலத்தில் இல்லாததை எழுத வேண்டாம். text வெற்றாக இருந்தால் கிடைத்த அளவு மட்டும் சுருக்கமாக எழுதி "முழு விவரம் அசல் செய்தியில்" என்று சேருங்கள்.
 picks: இன்றைய செய்திகளில் உள்ள AI எந்த வேலைக்கு உதவும் (அதிகபட்சம் 3). செய்தியில் உள்ளதை மட்டும் எழுதுங்கள்; "சிறந்தது" என்று நீங்களாகச் சொல்ல வேண்டாம். id: அந்தச் செய்தியின் id.
 tips: கொடுக்கப்பட்ட தலைப்பில் 3 புதிய, நடைமுறை AI குறிப்புகள், ஒவ்வொன்றிலும் ஒரு மாதிரி கேள்வி. பழைய குறிப்புகளைத் திரும்பச் சொல்ல வேண்டாம்.
 """ + json.dumps(news, ensure_ascii=False) + "\nதலைப்பு: " + topic + "\nபழைய குறிப்புகள்: " + json.dumps(past[:21], ensure_ascii=False)

@@ -136,7 +136,7 @@ function link(parent,href,text){const l=add(parent,'p').appendChild(document.cre
 function card(id,n){
   const a=add(document.getElementById(id),'article');
   a.dataset.news=1;
-  add(a,'h2',n.title);add(a,'p','சிறப்பு: '+n.feature);add(a,'p','பயன்: '+n.use);
+  add(a,'h2',n.title);if(n.summary)add(a,'p',n.summary);add(a,'p','சிறப்பு: '+n.feature);add(a,'p','பயன்: '+n.use);
   if(/^https:/.test(n.link)){link(a,n.link,'அசல் செய்தி');link(a,'https://wa.me/?text='+encodeURIComponent(n.title+'\n'+n.feature+'\n'+n.link),'WhatsApp-ல் பகிர்')}
   const b=add(a,'button',has(n)?'⭐ நீக்கு':'☆ சேமி');
   b.onclick=()=>{saved=has(n)?saved.filter(x=>x.link!==n.link):[n,...saved];
