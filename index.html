@@ -88,14 +88,10 @@ const bs=document.querySelectorAll('nav button');
 bs.forEach(b=>b.onclick=()=>bs.forEach(x=>{const on=x===b;x.setAttribute('aria-pressed',on);document.getElementById(x.dataset.t).hidden=!on}));
 function add(parent,tag,text){const e=document.createElement(tag);e.textContent=text||'';parent.append(e);return e}
 const P=[
-['அன்றாடம்: கடிதம்','எங்கள் தெருவில் விளக்கு எரியவில்லை. சம்பந்தப்பட்ட அலுவலருக்கு எளிய தமிழில் ஒரு புகார்க் கடிதம் எழுதவும். விவரம் தேவைப்பட்டால் என்னிடம் கேட்கவும்.'],
-['அன்றாடம்: சமையல்','வீட்டில் அரிசி, தக்காளி, வெங்காயம், பருப்பு உள்ளன. 30 நிமிடத்தில் செய்யக்கூடிய மூன்று உணவுகளைச் சொல்லவும்.'],
-['அன்றாடம்: மோசடி சோதனை','எனக்கு வந்த இந்தச் செய்தி மோசடியாக இருக்குமா? காரணத்துடன் சொல்லவும். செய்தி: '],
 ['தமிழ்க் குரல்','இதை ஒரு அன்பான ஆசிரியர் குரலில், மெதுவாகவும் தெளிவாகவும், ஒவ்வொரு வாக்கியத்துக்கும் இடையே சிறு இடைவெளி விட்டு வாசிக்கவும்: வணக்கம் குழந்தைகளே! இன்று ஒரு புதிய கதை கேட்போம்.'],
 ['கதாபாத்திர வடிவமைப்பு','Character sheet of a 6-year-old Tamil village girl, round face, two braids with red ribbons, yellow frock. Front, side and back view, 2D cartoon style, flat colours, plain white background.'],
 ['பின்னணிக் காட்சி','Wide background of a Tamil village government school playground in the morning, neem tree, tiled-roof classroom, soft 2D storybook style, bright colours, no people, no text, 16:9.'],
 ['Storyboard','Write a 6-shot storyboard in Tamil for Class 1 children about sharing food with a friend. For each shot give: scene, action, camera angle, one short Tamil dialogue, duration in seconds.'],
-['படத்திலிருந்து வீடியோ','Using this image, the girl smiles and waves once. Camera stays still. Keep the face, clothes and colours exactly the same. 2D cartoon animation, 6 seconds.'],
 ['தமிழ் வசனக் காட்சி','2D cartoon. The girl looks at the camera and says in clear, slow Tamil: "வணக்கம் நண்பர்களே! வாங்க, விளையாடலாம்!" Cheerful child voice, no background music.']
 ];
 P.forEach(([name,text])=>{
@@ -114,6 +110,25 @@ F.forEach(([name,text,end,label])=>{
   const a=add(document.getElementById('free'),'article');
   add(a,'h2',name);add(a,'p',text);if(label)add(a,'p',label);
 });
+const D=[
+['அன்றாடம்: கடிதம்','எங்கள் தெருவில் விளக்கு எரியவில்லை. சம்பந்தப்பட்ட அலுவலருக்கு எளிய தமிழில் ஒரு புகார்க் கடிதம் எழுதவும். விவரம் தேவைப்பட்டால் என்னிடம் கேட்கவும்.'],
+['அன்றாடம்: சமையல்','வீட்டில் அரிசி, தக்காளி, வெங்காயம், பருப்பு உள்ளன. 30 நிமிடத்தில் செய்யக்கூடிய மூன்று உணவுகளைச் சொல்லவும்.'],
+['அன்றாடம்: மோசடி சோதனை','எனக்கு வந்த இந்தச் செய்தி மோசடியாக இருக்குமா? காரணத்துடன் சொல்லவும். செய்தி: '],
+];
+const W=[['படத் திருத்தம்','Gemini (Nano Banana)'],['எழுத்துள்ள போஸ்டர்','ChatGPT Images'],['கலைநயமான படம்','Midjourney'],['இலவசமாக வீடியோ முயற்சி','Google Flow'],['நீண்ட வீடியோ காட்சி','Kling'],['குரலில் கட்டளையிட்டுக் கணினி இயக்கம்','ChatGPT Skydive']];
+const G=[
+['முகம் அருகில் (Close-up)','The girl blinks, smiles slowly and tilts her head slightly. Camera stays still. Same face and colours.','சிறிய முகபாவ மாற்றம்; முகம் மாறாமல் இருக்க வாய்ப்பு அதிகம்.','ஓடுவது போன்ற பெரிய அசைவு.'],
+['முழு உருவம் (Full body)','The girl walks three steps towards the camera, then stops. Arms swing naturally. Background does not change.','சிறு நடை, பிறகு நிற்றல்.','ஒரே காட்சியில் நடனம், குதித்தல் எனப் பல செயல்கள்.'],
+['இரண்டு கதாபாத்திரங்கள்','The girl on the left gives a mango to the boy on the right. The boy takes it and smiles. Others stay still.','பொருள் கை மாறும். விரல்கள் பிசகலாம், சரிபாருங்கள்.','இடம், வலம் குறிப்பிடாமல் "he, she" என எழுதுவது.'],
+['அகலக் காட்சி (Background)','Slow camera push-in. Leaves move gently, clouds drift, birds cross the sky. Buildings stay fixed.','அமைதியான, உயிரோட்டமுள்ள அறிமுகக் காட்சி.','கேமரா சுழற்சி; கட்டடங்கள் உருமாறலாம்.'],
+['பொருள் அருகில்','A water drop falls on the leaf and ripples. Camera stays still. Nothing else moves.','ஒரு தெளிவான நுணுக்க அசைவு.','படத்தில் இல்லாத புதிய பொருள்களைக் கேட்பது.']
+];
+D.forEach(([name,text])=>{const a=add(document.getElementById('tip'),'article');add(a,'h2',name);add(a,'p',text)});
+{const a=add(document.getElementById('tip'),'article');add(a,'h2','எந்த வேலைக்கு எந்த AI?');W.forEach(([j,t])=>add(a,'p',j+': '+t))}
+{const s=document.getElementById('pr');
+const i=add(s,'article');add(i,'h2','படத்திலிருந்து வீடியோ: எழுதும் முறை');add(i,'p','யார் + ஒரே ஒரு செயல் + கேமரா + மாறக்கூடாதவை. படத்தில் ஏற்கெனவே தெரிவதை மீண்டும் விவரிக்க வேண்டாம்.');
+G.forEach(([f,p,o,x])=>{const a=add(s,'article');add(a,'h2',f);add(a,'p',p).lang='en';add(a,'p','எதிர்பார்க்கும் வெளியீடு: '+o);add(a,'p','தவிர்க்க: '+x);
+const b=add(a,'button','Copy');b.onclick=()=>navigator.clipboard.writeText(p).then(()=>b.textContent='Copy ஆனது',()=>b.textContent='எழுத்தைத் தேர்ந்து copy செய்யவும்')})}
 let saved=[];
 try{saved=JSON.parse(localStorage.getItem('saved'))||[]}catch(e){}
 const has=n=>saved.some(x=>x.link===n.link);
@@ -135,13 +150,14 @@ function draw(){
   saved.forEach(n=>card('saved',n));
   search();
 }
+function picks(list){(list||[]).forEach(p=>{const a=add(document.getElementById('tip'),'article');add(a,'h2',p.job+': '+p.tool);add(a,'p',p.why);if(/^https:/.test(p.link))link(a,p.link,'அசல் செய்தி')})}
 const q=document.getElementById('q');
 function search(){const v=q.value.trim().toLowerCase();document.querySelectorAll('[data-news]').forEach(a=>a.hidden=!a.textContent.toLowerCase().includes(v))}
 q.oninput=search;
 draw();
 fetch('news.json?'+Date.now()).then(r=>r.json()).then(d=>{
   document.getElementById('date').textContent='புதுப்பித்த தேதி: '+d.date;
-  data=d.news;draw();
+  data=d.news;draw();picks(d.picks);
   (d.tips||[d.tip]).forEach(t=>add(add(document.getElementById('tip'),'article'),'p',t));
 }).catch(()=>{document.getElementById('date').textContent='செய்திகள் இன்னும் வரவில்லை.'});
 </script>
