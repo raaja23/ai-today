@@ -1,4 +1,4 @@
-import json, os, urllib.request, datetime
+import json, os, time, urllib.request, datetime
 import xml.etree.ElementTree as ET
 
 FEEDS = [
@@ -9,7 +9,14 @@ FEEDS = [
 
 def get(url, data=None, headers={}):
     req = urllib.request.Request(url, data, {"User-Agent": "Mozilla/5.0", **headers})
-    return urllib.request.urlopen(req, timeout=120).read()
+    for attempt in range(3):
+        try:
+            return urllib.request.urlopen(req, timeout=300).read()
+        except Exception as err:
+            if attempt == 2:
+                raise
+            print("retrying", url, err)
+            time.sleep(30)
 
 def local(el):
     return el.tag.split("}")[-1]
@@ -18,13 +25,13 @@ news = []
 for feed in FEEDS:
     try:
         entries = [e for e in ET.fromstring(get(feed)).iter() if local(e) in ("item", "entry")]
-        for e in entries[:3]:
+        for e in entries[:2]:
             f = {local(c): c for c in e}
             def text(name):
                 return (f[name].text or "").strip() if name in f else ""
             link = text("link") or (f["link"].get("href", "") if "link" in f else "")
             news.append({"title": text("title"), "link": link,
-                         "about": (text("description") or text("summary"))[:600]})
+                         "about": (text("description") or text("summary"))[:300]})
     except Exception as err:
         print("skipped", feed, err)
 
@@ -39,7 +46,7 @@ link-ஐ மாற்றாமல் தாருங்கள். tip: AI வீ
 body = {"contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {"responseMimeType": "application/json"}}
 reply = json.loads(get(
-    "https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent",
+    "https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent",
     json.dumps(body).encode(),
     {"Content-Type": "application/json", "x-goog-api-key": os.environ["GEMINI_API_KEY"]}))
 out = json.loads(reply["candidates"][0]["content"]["parts"][0]["text"])
