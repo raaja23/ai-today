@@ -58,5 +58,12 @@ for n in out["news"]:
     n["link"], n["video"] = src["link"], src["video"]
 ist = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 out["date"] = datetime.datetime.now(ist).strftime("%d.%m.%Y")
+# keep older news for search
+if os.path.exists("news.json"):
+    with open("news.json", encoding="utf-8") as fh:
+        old = json.load(fh).get("news", [])
+    seen = {n["link"] for n in out["news"]}
+    out["news"] += [n for n in old if n.get("link") not in seen]
+out["news"] = out["news"][:60]
 with open("news.json", "w", encoding="utf-8") as fh:
     json.dump(out, fh, ensure_ascii=False, indent=1)

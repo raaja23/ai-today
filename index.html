@@ -22,6 +22,7 @@ article{background:var(--card);border:1px solid var(--line);border-radius:10px;p
 h2{margin:0;font-size:1.2rem}
 p{margin:6px 0}
 .wrap{overflow-x:auto}
+input{width:100%;font:1rem "Mukta Malar",sans-serif;padding:8px;margin-bottom:12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
 table{width:100%;border-collapse:collapse;background:var(--card)}
 th,td{border:1px solid var(--line);padding:8px;text-align:left}
 </style>
@@ -36,8 +37,10 @@ th,td{border:1px solid var(--line);padding:8px;text-align:left}
 <button data-t="cmp" aria-pressed="false">ஒப்பீடு</button>
 <button data-t="pr" aria-pressed="false">Prompt</button>
 <button data-t="free" aria-pressed="false">இலவசம்</button>
+<button data-t="saved" aria-pressed="false">⭐</button>
 <button data-t="tip" aria-pressed="false">டிப்ஸ்</button>
 </nav>
+<input id="q" type="search" placeholder="செய்தி தேடுங்கள்" aria-label="செய்தி தேடல்">
 <section id="new"></section>
 <section id="vid" hidden></section>
 <section id="cmp" hidden>
@@ -60,9 +63,24 @@ th,td{border:1px solid var(--line);padding:8px;text-align:left}
 <tr><td>எதற்கு முயலலாம்</td><td>படத் திருத்தம்</td><td>போஸ்டர், எழுத்துள்ள படம்</td><td>கலைநயமான ஸ்டைல்</td></tr>
 </table></div>
 <p class="note">தமிழ் எழுத்துத் துல்லியத்தைச் சோதிக்கவில்லை.</p>
+<h2>ஆடியோ (குரல்)</h2>
+<div class="wrap"><table>
+<tr><th>அம்சம்</th><th>ElevenLabs</th><th>Sarvam</th><th>Gemini TTS</th></tr>
+<tr><td>தமிழ்</td><td>உண்டு</td><td>உண்டு</td><td>சரிபார்க்கவில்லை</td></tr>
+<tr><td>இலவசம்</td><td>மாதம் 10,000 credits</td><td>பதிவின்போது credits</td><td>மாறுபட்ட தகவல்</td></tr>
+<tr><td>வணிகப் பயன்</td><td>Starter ($6) முதல்</td><td>சரிபார்க்கவும்</td><td>சரிபார்க்கவும்</td></tr>
+</table></div>
+<p class="note">தமிழ்க் குரல் தரத்தைச் சோதிக்கவில்லை.</p>
+<h2>Agent</h2>
+<div class="wrap"><table>
+<tr><th>அம்சம்</th><th>ChatGPT Skydive</th><th>Claude Desktop</th><th>Google Antigravity</th></tr>
+<tr><td>முக்கியப் பயன்</td><td>குரல் கட்டளையில் கணினி இயக்கம்</td><td>கோப்புகள், ஆப்களில் வேலை</td><td>Code எழுதுதல்</td></tr>
+</table></div>
+<p class="note">Agent-க்கு அனுமதி தரும் முன் கடவுச்சொல், வங்கிப் பக்கங்களை மூடுங்கள்.</p>
 </section>
 <section id="pr" hidden></section>
 <section id="free" hidden><p class="note">23.12.2026 அன்று பார்த்த விவரங்கள். பயன்படுத்தும் முன் சரிபார்க்கவும்.</p></section>
+<section id="saved" hidden></section>
 <section id="tip" hidden></section>
 </main>
 <script>
@@ -70,6 +88,7 @@ const bs=document.querySelectorAll('nav button');
 bs.forEach(b=>b.onclick=()=>bs.forEach(x=>{const on=x===b;x.setAttribute('aria-pressed',on);document.getElementById(x.dataset.t).hidden=!on}));
 function add(parent,tag,text){const e=document.createElement(tag);e.textContent=text||'';parent.append(e);return e}
 const P=[
+['தமிழ்க் குரல்','இதை ஒரு அன்பான ஆசிரியர் குரலில், மெதுவாகவும் தெளிவாகவும், ஒவ்வொரு வாக்கியத்துக்கும் இடையே சிறு இடைவெளி விட்டு வாசிக்கவும்: வணக்கம் குழந்தைகளே! இன்று ஒரு புதிய கதை கேட்போம்.'],
 ['கதாபாத்திர வடிவமைப்பு','Character sheet of a 6-year-old Tamil village girl, round face, two braids with red ribbons, yellow frock. Front, side and back view, 2D cartoon style, flat colours, plain white background.'],
 ['பின்னணிக் காட்சி','Wide background of a Tamil village government school playground in the morning, neem tree, tiled-roof classroom, soft 2D storybook style, bright colours, no people, no text, 16:9.'],
 ['Storyboard','Write a 6-shot storyboard in Tamil for Class 1 children about sharing food with a friend. For each shot give: scene, action, camera angle, one short Tamil dialogue, duration in seconds.'],
@@ -78,7 +97,7 @@ const P=[
 ];
 P.forEach(([name,text])=>{
   const a=add(document.getElementById('pr'),'article');
-  add(a,'h2',name);add(a,'p',text).lang='en';
+  add(a,'h2',name);add(a,'p',text).lang=name==='தமிழ்க் குரல்'?'ta':'en';
   const b=add(a,'button','Copy');
   b.onclick=()=>navigator.clipboard.writeText(text).then(()=>b.textContent='Copy ஆனது',()=>b.textContent='எழுத்தைத் தேர்ந்து copy செய்யவும்');
 });
@@ -92,14 +111,34 @@ F.forEach(([name,text,end,label])=>{
   const a=add(document.getElementById('free'),'article');
   add(a,'h2',name);add(a,'p',text);if(label)add(a,'p',label);
 });
+let saved=[];
+try{saved=JSON.parse(localStorage.getItem('saved'))||[]}catch(e){}
+const has=n=>saved.some(x=>x.link===n.link);
+function link(parent,href,text){const l=add(parent,'p').appendChild(document.createElement('a'));l.href=href;l.textContent=text;l.style.color='var(--brand)'}
+function card(id,n){
+  const a=add(document.getElementById(id),'article');
+  a.dataset.news=1;
+  add(a,'h2',n.title);add(a,'p','சிறப்பு: '+n.feature);add(a,'p','பயன்: '+n.use);
+  if(/^https:/.test(n.link)){link(a,n.link,'அசல் செய்தி');link(a,'https://wa.me/?text='+encodeURIComponent(n.title+'\n'+n.feature+'\n'+n.link),'WhatsApp-ல் பகிர்')}
+  const b=add(a,'button',has(n)?'⭐ நீக்கு':'☆ சேமி');
+  b.onclick=()=>{saved=has(n)?saved.filter(x=>x.link!==n.link):[n,...saved];
+    try{localStorage.setItem('saved',JSON.stringify(saved))}catch(e){}
+    draw()};
+}
+let data=[];
+function draw(){
+  ['new','vid','saved'].forEach(id=>document.getElementById(id).textContent='');
+  data.forEach(n=>card(n.video?'vid':'new',n));
+  saved.forEach(n=>card('saved',n));
+  search();
+}
+const q=document.getElementById('q');
+function search(){const v=q.value.trim().toLowerCase();document.querySelectorAll('[data-news]').forEach(a=>a.hidden=!a.textContent.toLowerCase().includes(v))}
+q.oninput=search;
+draw();
 fetch('news.json?'+Date.now()).then(r=>r.json()).then(d=>{
   document.getElementById('date').textContent='புதுப்பித்த தேதி: '+d.date;
-  d.news.forEach(n=>{
-    const a=add(document.getElementById(n.video?'vid':'new'),'article');
-    add(a,'h2',n.title);add(a,'p','சிறப்பு: '+n.feature);add(a,'p','பயன்: '+n.use);
-    const w=add(a,'p').appendChild(document.createElement('a'));w.href='https://wa.me/?text='+encodeURIComponent(n.title+'\n'+n.feature+'\n'+n.link);w.textContent='WhatsApp-ல் பகிர்';w.style.color='var(--brand)';
-    if(/^https:/.test(n.link)){const l=add(a,'p').appendChild(document.createElement('a'));l.href=n.link;l.textContent='அசல் செய்தி';l.style.color='var(--brand)'}
-  });
+  data=d.news;draw();
   add(add(document.getElementById('tip'),'article'),'p',d.tip);
 }).catch(()=>{document.getElementById('date').textContent='செய்திகள் இன்னும் வரவில்லை.'});
 </script>
