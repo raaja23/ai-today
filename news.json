@@ -1,86 +1,86 @@
 {
  "news": [
   {
-   "title": "நிதி சேவைகளுக்கான புதிய ChatGPT, GPT-6.3 Astra உடன் மிகவும் புத்திசாலித்தனமாகிறது",
+   "title": "நிதி சேவைகளுக்கான புதிய ChatGPT",
    "id": 0,
-   "feature": "வலுவான நிதிசார் பகுத்தறிவு, மேம்படுத்தப்பட்ட நிதி தேடல், நிறுவன ஸ்கிரீனிங் கருவிகள் மற்றும் விரிவாக்கப்பட்ட நிதி தரவு.",
-   "use": "நிதி சேவைகளுக்கான புதிய ChatGPT-ஐ ஆராய்தல்.",
+   "feature": "GPT-6.3 அஸ்ட்ராவுடன் மேம்பட்ட நிதிச் சேவைகள் மற்றும் தரவுகள்.",
+   "use": "சிறந்த நிதி பகுப்பாய்வு மற்றும் நிறுவன ஸ்கிரீனிங் கருவிகளைப் பயன்படுத்தலாம்.",
    "link": "https://openai.com/index/chatgpt-financial-services-updates",
    "video": false
   },
   {
-   "title": "OpenAI இன் பாதுகாப்பு வழக்கு அணுகுமுறை குறித்த ஒரு புதுப்பிப்பு",
+   "title": "OpenAI இன் பாதுகாப்பு வழக்குகள் குறித்த புதுப்பிப்பு",
    "id": 1,
-   "feature": "பயிற்சி ஓட்டத்தை எப்போது தொடங்குவது அல்லது இடைநிறுத்துவது என்பதை தீர்மானிக்க பாதுகாப்பு வழக்குகள் பயன்படுத்தப்படுகின்றன.",
-   "use": "அணி ஒருங்கிணைப்பு, கட்டுப்பாடு மற்றும் கண்காணிப்பு ஆகியவற்றை எவ்வாறு மதிப்பிடுகிறது என்பதை விளக்குகிறது.",
+   "feature": "பயிற்சியை எப்போது தொடங்குவது அல்லது நிறுத்துவது என்பதை முடிவு செய்ய பாதுகாப்பு வழக்குகள்.",
+   "use": "அணி ஒருங்கிணைப்பு மற்றும் கண்காணிப்பை மதிப்பிடுதல்.",
    "link": "https://openai.com/index/openai-safety-cases-update",
    "video": false
   },
   {
-   "title": "2026 இன் எங்களது மிகவும் பயனுள்ள 70 குறிப்புகள் மற்றும் ப்ராம்ப்ட்கள்",
+   "title": "2026 ஆம் ஆண்டின் 70 பயனுள்ள குறிப்புகள் மற்றும் ப்ராம்ப்ட்கள்",
    "id": 2,
-   "feature": "ஜெமினி, ஜெமினி நோட்புக், தேடலில் உள்ள AI பயன்முறை, கூகுள் போட்டோஸ் மற்றும் பலவற்றிற்கான கூகுளின் AI குறிப்புகள் மற்றும் ப்ராம்ப்ட்கள்.",
-   "use": "கூகுளின் மிகவும் பயனுள்ள AI குறிப்புகளை வழங்குதல்.",
+   "feature": "ஜெமினி மற்றும் கூகுள் போட்டோக்களுக்கான குறிப்புகள்.",
+   "use": "AI கருவிகளை எளிதாகப் பயன்படுத்தலாம்.",
    "link": "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/",
    "video": false
   },
   {
-   "title": "கூகுளின் 2026 ஆண்டு ஆய்வு: ஏஜென்டிக் யுகத்திற்கான ஆராய்ச்சி திருப்புமுனைகள்",
+   "title": "கூகுளின் 2026 ஆண்டு ஆய்வு",
    "id": 3,
-   "feature": "மக்கள் வேலை செய்யும், உருவாக்கும் மற்றும் பிரச்சினைகளை தீர்க்கும் விதத்தை மாற்றியமைத்த முன்னேற்றங்கள்.",
-   "use": "கூகுளில் ஒரு வருட முன்னேற்றத்தை திரும்பிப் பார்த்தல்.",
+   "feature": "ஏஜென்ட் சகாப்தத்திற்கான ஆராய்ச்சி திருப்புமுனைகள்.",
+   "use": "மக்கள் வேலை செய்யும் மற்றும் சிக்கல்களைத் தீர்க்கும் முறையை மாற்றியமைத்தல்.",
    "link": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/",
    "video": false
   },
   {
-   "title": "DFlash2 டிராப்டர்கள் மூலம் லேப்டாப்கள் மற்றும் போன்களில் 4.5x வரை வேகமான LFM3",
+   "title": "DFlash2 டிராஃப்டர்கள் மூலம் மடிக்கணினிகள் மற்றும் தொலைபேசிகளில் வேகமாக இயங்கும் LFM3",
    "id": 4,
-   "feature": "DFlash2 டிராப்டர்கள்.",
-   "use": "லேப்டாப்கள் மற்றும் போன்களில் LFM3-ஐ வேகமாக்குதல்.",
+   "feature": "4.5x வரை வேகமாக இயங்கும் வசதி.",
+   "use": "வேகமான செயலாக்கம்.",
    "link": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
    "video": false
   },
   {
-   "title": "ப்ராம்ப்ட் முதல் செயல் வரை: ஐசக் சிம் மற்றும் ஜெட்சன் ஓரின் நானோவில் மைக்ோடக்கின் ஏஜென்டிக் கட்டுப்பாடு",
+   "title": "ப்ராம்ப்ட் முதல் செயல் வரை",
    "id": 5,
-   "feature": "ஐசக் சிம் மற்றும் ஜெட்சன் ஓரின் நானோவில் மைக்ோடக்கின் ஏஜென்டிக் கட்டுப்பாடு.",
-   "use": "ப்ராம்ப்ட் மூலம் செயலைச் செய்தல்.",
+   "feature": "Isaac Sim மற்றும் Jetson Orin Nano-வில் மைக்ோடக்கின் ஏஜென்ட் கட்டுப்பாடு.",
+   "use": "ரோபோடிக்ஸ் மற்றும் சிமுலேஷன் கட்டுப்பாடுகள்.",
    "link": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
    "video": false
   },
   {
-   "title": "கேமரா இல்லை, எடிட்டிங் இல்லை: ரெமிபாப் AI வீடியோ ஜெனரேட்டரை அறிமுகப்படுத்துகிறது மற்றும் அதன் முதல் கிறிஸ்மஸ் சவாலைத் திறக்கிறது",
+   "title": "Remipop AI வீடியோ ஜெனரேட்டர் வெளியீடு",
    "id": 6,
-   "feature": "AI வீடியோ ஜெனரேட்டர் மற்றும் முதல் கிறிஸ்மஸ் சவால்.",
-   "use": "AI வீடியோக்களை உருவாக்குதல்.",
+   "feature": "கேமரா மற்றும் எடிட்டிங் தேவையில்லாத AI வீடியோ ஜெனரேட்டர்.",
+   "use": "கிறிஸ்துமஸ் போட்டிக்கான வீடியோக்களை உருவாக்கலாம்.",
    "link": "https://news.google.com/rss/articles/CBMihwJBVV95cUxQNElYenIyVzhIMFN1NTFJUkI4MXNubmk4TzVKQTR0ajR3QThCd18xSWZFbEdCeXhpTjBiU1RQNnRKR2EzTngyX2h3SEEwdzR0M090Wl9LN2RoU2pIYTh2WEI0QnBPUjlmb01OUlZ3aEZqbVNsWTZEU21hSTY0bFY3cGxIWF9nenoyTURqLU51d19sTndReXZRTGx2WDM3LTBDbVpTc3B4OVpwMjVBMUdIRGkwcTNhTFVVbWhjRE5wc1RwZXhZM21vZkJqbjNVSW9TcG1IZlJ0THptckVtZUtuZlRQZ3lhRndfTDRIRVQtWkJiajdNUGVnTkQyOWY4cGw5Y3Z3eW1JTQ?oc=5",
    "video": true
   },
   {
-   "title": "சிறந்த இலவச AI வீடியோ ஜெனரேட்டர்கள் 2026: தினசரி கிரெடிட்கள் ஒப்பீடு",
+   "title": "சிறந்த இலவச AI வீடியோ ஜெனரேட்டர்கள் 2026",
    "id": 7,
    "feature": "தினசரி கிரெடிட்கள் ஒப்பீடு.",
-   "use": "இலவச AI வீடியோ ஜெனரேட்டர்களை ஒப்பிடுதல்.",
+   "use": "இலவச வீடியோ உருவாக்கும் கருவிகளைத் தேர்ந்தெடுத்தல்.",
    "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE05R1VuQ3ZaMFdnZUJOZTVCc25ibHlfSWJIa0dfTHpabVlaVzdsUXVQeEhpY2VEQzd0b0pRV2dBQTFEUXB5MmVJemphaG1VWUFXY1VPblhOWlN1LUxZd0tn?oc=5",
    "video": true
   },
   {
-   "title": "ஒலியுடன் கூடிய சிறந்த AI வீடியோ ஜெனரேட்டர்கள்: உரையாடல், விளைவுகள் மற்றும் இசை",
+   "title": "ஒலியுடன் கூடிய சிறந்த AI வீடியோ ஜெனரேட்டர்கள்",
    "id": 8,
    "feature": "உரையாடல், விளைவுகள் மற்றும் இசை.",
-   "use": "ஒலியுடன் கூடிய AI வீடியோக்களை உருவாக்குதல்.",
+   "use": "ஒலி மற்றும் இசையுடன் கூடிய வீடியோக்களை உருவாக்குதல்.",
    "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1McG5waE1nb3ZaeVE4NGZHald5dFVMT2RCVHdDUGtFQlNtUWhDY0gyVGVEWXlaMEFoR3lyb0VJXzFFM0hmaEVSYklTVGc1RzlOSTVsb3IyX3dvTHJtYkFPc21SMTIxM3hY?oc=5",
    "video": true
   },
   {
-   "title": "5 AI வீடியோ ஜெனரேட்டர்கள் ஒப்பீடு: விலை, அம்சங்கள் மற்றும் வரம்புகள்",
+   "title": "5 AI வீடியோ ஜெனரேட்டர்களின் ஒப்பீடு",
    "id": 9,
    "feature": "விலை, அம்சங்கள் மற்றும் வரம்புகள்.",
-   "use": "AI வீடியோ ஜெனரேட்டர்களை ஒப்பிடுதல்.",
+   "use": "சிறந்த வீடியோ ஜெனரேட்டரைத் தேர்ந்தெடுத்தல்.",
    "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBuMHhZR1dhbTdWOTJNQmpqcjVkVXFnaUJubnJITVV2RkhzRlhFSnQzVV9mTHVDVlcyZGdyM3RuejI0d25Ed01OTnJtQUhFbkl5OXRfcE95S0RvRE5LUUh0UUkwYWNWOVlnVFJhTkdZZnBTZ1k2VTFKWTRzX1NrdUU?oc=5",
    "video": true
   }
  ],
- "tip": "AI மூலம் வீடியோ அல்லது படம் உருவாக்கும்போது, கேமரா கோணங்கள் (Camera Angles) மற்றும் லைட்டிங் (Lighting) பற்றிய விவரங்களை உங்கள் ப்ராம்ப்ட்டில் தெளிவாகக் குறிப்பிட்டால், துல்லியமான மற்றும் தரமான வெளிப்பாட்டைப் பெறலாம்.",
+ "tip": "AI வீடியோ அல்லது படம் உருவாக்கும்போது, உங்களது ப்ராம்ப்ட்டில் (Prompt) ஒளிப்பதிவு கோணங்கள் (Camera angles), ஒளி அமைப்பு (Lighting) மற்றும் கலை நடை (Art style) பற்றிய விவரங்களை தெளிவாகக் குறிப்பிட்டால் துல்லியமான மற்றும் தரமான வெளியீடு கிடைக்கும்.",
  "date": "23.12.2026"
 }
